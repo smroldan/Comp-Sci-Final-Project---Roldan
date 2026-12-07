@@ -4,10 +4,10 @@ from drafter import *
 
 @dataclass
 class Constellation:
-    user_name: str
     date_label: str
     name: str
     info: str
+
 
 @dataclass
 class State:
@@ -17,77 +17,92 @@ class State:
     saved_skies: list[Constellation]
     error_message: str
 
-def build_constellation(month: str, day: int, user_name: str = "") -> Constellation:
+
+def build_constellation(month: str, day: int) -> Constellation:
     date_label = month + " " + str(day)
     if month == "January" and day == 1:
         return Constellation(
             date_label,
             "Orion (New Year Sky)",
-            "Sirius, the brightest star in the sky, shines on January 1.",)
+            "Sirius, the brightest star in the sky, shines on January 1.",
+        )
     if (month == "December" and day >= 22) or (month == "January" and day <= 19):
         return Constellation(
             date_label,
             "Capricorn",
-            "Known as the Sea Goat, positioned in the southern autumn or winter sky.",)
+            "Known as the Sea Goat, positioned in the southern autumn or winter sky.",
+        )
     if (month == "January" and day >= 20) or (month == "February" and day <= 18):
         return Constellation(
             date_label,
             "Aquarius",
-            "Pictured as a Water Bearer, stretching across the southern sky.",)
+            "Pictured as a Water Bearer, stretching across the southern sky.",
+        )
     if (month == "February" and day >= 19) or (month == "March" and day <= 20):
         return Constellation(
             date_label,
             "Pisces",
-            "Represents two fish and sits near the vernal equinox point.",)
+            "Represents two fish and sits near the vernal equinox point.",
+        )
     if (month == "March" and day >= 21) or (month == "April" and day <= 19):
         return Constellation(
             date_label,
             "Aries",
-            "Known as the Ram, located in the northern spring/autumn sky.",)
+            "Known as the Ram, located in the northern spring/autumn sky.",
+        )
     if (month == "April" and day >= 20) or (month == "May" and day <= 20):
         return Constellation(
             date_label,
             "Taurus",
-            "Home to the bright star Aldebaran and the Pleiades star cluster.",)
+            "Home to the bright star Aldebaran and the Pleiades star cluster.",
+        )
     if (month == "May" and day >= 21) or (month == "June" and day <= 20):
         return Constellation(
             date_label,
             "Gemini",
-            "Marked by twin bright stars, Castor and Pollux.",)
+            "Marked by twin bright stars, Castor and Pollux.",
+        )
     if (month == "June" and day >= 21) or (month == "July" and day <= 22):
         return Constellation(
             date_label,
             "Cancer",
-            "Pictured as a crab, holding the Beehive Cluster.",)
+            "Pictured as a crab, holding the Beehive Cluster.",
+        )
     if (month == "July" and day >= 23) or (month == "August" and day <= 22):
         return Constellation(
             date_label,
             "Leo",
-            "Pictured as a lion, features a distinct sickle shape.",)
+            "Pictured as a lion, features a distinct sickle shape.",
+        )
     if (month == "August" and day >= 23) or (month == "September" and day <= 22):
         return Constellation(
             date_label,
             "Virgo",
-            "Represented by the Maiden, anchored by Spica, one of the brightest stars in the night sky.",)
+            "Represented by the Maiden, anchored by Spica, one of the brightest stars in the night sky.",
+        )
     if (month == "September" and day >= 23) or (month == "October" and day <= 22):
         return Constellation(
             date_label,
             "Libra",
-            "The only constellation shaped like an inanimate object: the scales.",)
+            "The only constellation shaped like an inanimate object: the scales.",
+        )
     if (month == "October" and day >= 23) or (month == "November" and day <= 21):
         return Constellation(
             date_label,
             "Scorpio",
-            "Represented by a Scorpion, and features the bright reddish star Antares.",)
+            "Represented by a Scorpion, and features the bright reddish star Antares.",
+        )
     return Constellation(
         date_label,
         "Sagittarius",
-        "Often pictured as an archer and centuar, pointing toward the center of the Milky Way.",)
+        "Often pictured as an archer and centaur, pointing toward the center of the Milky Way.",
+    )
+
 
 def format_saved_list(saved_skies: list[Constellation]) -> list:
     items = []
     for entry in saved_skies:
-        line = entry.user_name + " (" + entry.date_label + ") - " + entry.name + ": " + entry.info
+        line = entry.date_label + " - " + entry.name + ": " + entry.info
         items.append(BulletedList([line]))
     return items
 
@@ -101,14 +116,16 @@ def index(state: State) -> Page:
             "Discover constellations tied to your birthday and save your results.",
             Button("Enter Your Birthday", input_page),
             Button("View Saved Results", saved_results),
-        ],)
+        ],
+    )
 
 
 @route
 def input_page(state: State) -> Page:
     months = [
         "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December",]
+        "July", "August", "September", "October", "November", "December",
+    ]
     days = [str(day_num) for day_num in range(1, 32)]
     content = [
         Header("Tell Us About Your Birthday"),
@@ -119,7 +136,8 @@ def input_page(state: State) -> Page:
         "Birth Day:",
         SelectBox("day_input", days, str(state.birth_day)),
         Button("Show My Sky", submit_sky),
-        Button("Back Home", index),]
+        Button("Back Home", index),
+    ]
     if state.error_message != "":
         content.insert(1, state.error_message)
     return Page(state, content)
@@ -147,11 +165,13 @@ def submit_sky(state: State, name_input: str, month_input: str, day_input: str) 
             Button("Save This Result", save_result),
             Button("Next: Star Facts", conclusion_page),
             Button("Change Birthday", input_page),
-        ],)
+        ],
+    )
+
 
 @route
 def save_result(state: State) -> Page:
-    new_entry = build_constellation(state.birth_month, state.birth_day, state.user_name)
+    new_entry = build_constellation(state.birth_month, state.birth_day)
     state.saved_skies.append(new_entry)
     return saved_results(state)
 
@@ -186,7 +206,8 @@ def conclusion_page(state: State) -> Page:
             "Star Fact: Light from the stars you see at night can take years to reach Earth.",
             "Star Fact: Earth's tilt is why different constellations stand out across seasons.",
             Button("Start Over", index),
-        ],)
+        ],
+    )
 
 
 start_server(
@@ -196,4 +217,5 @@ start_server(
         birth_day=1,
         saved_skies=[],
         error_message="",
-    ))
+    )
+)
