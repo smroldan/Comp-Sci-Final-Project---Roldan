@@ -111,8 +111,11 @@ def input_page(state: State) -> Page:
     days = [str(day_num) for day_num in range(1, 32)]
     content = [
         Header("Tell Us About Your Birthday"),
+        "Your Name:",
         TextBox("name_input", state.user_name),
+        "Birth Month:",
         SelectBox("month_input", months, state.birth_month),
+        "Birth Day:",
         SelectBox("day_input", days, str(state.birth_day)),
         Button("Show My Sky", submit_sky),
         Button("Back Home", index),]
