@@ -4,6 +4,7 @@ from drafter import *
 
 @dataclass
 class Constellation:
+    user_name: str
     date_label: str
     name: str
     info: str
@@ -86,7 +87,7 @@ def build_constellation(month: str, day: int) -> Constellation:
 def format_saved_list(saved_skies: list[Constellation]) -> list:
     items = []
     for entry in saved_skies:
-        line = entry.date_label + " - " + entry.name + ": " + entry.info
+        line = entry.user_name + " ("entry.date_label + ") - " + entry.name + ": " + entry.info
         items.append(BulletedList([line]))
     return items
 
