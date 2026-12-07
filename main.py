@@ -152,6 +152,7 @@ def submit_sky(state: State, name_input: str, month_input: str, day_input: str) 
 @route
 def save_result(state: State) -> Page:
     new_entry = build_constellation(state.birth_month, state.birth_day)
+    new_entry.user_name = state.user_name
     state.saved_skies.append(new_entry)
     return saved_results(state)
 
