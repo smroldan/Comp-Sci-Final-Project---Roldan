@@ -17,7 +17,7 @@ class State:
     saved_skies: list[Constellation]
     error_message: str
 
-def build_constellation(month: str, day: int) -> Constellation:
+def build_constellation(month: str, day: int, user_name: str = "") -> Constellation:
     date_label = month + " " + str(day)
     if month == "January" and day == 1:
         return Constellation(
@@ -87,7 +87,7 @@ def build_constellation(month: str, day: int) -> Constellation:
 def format_saved_list(saved_skies: list[Constellation]) -> list:
     items = []
     for entry in saved_skies:
-        line = entry.user_name + " ("entry.date_label + ") - " + entry.name + ": " + entry.info
+        line = entry.user_name + " (" + entry.date_label + ") - " + entry.name + ": " + entry.info
         items.append(BulletedList([line]))
     return items
 
@@ -151,8 +151,7 @@ def submit_sky(state: State, name_input: str, month_input: str, day_input: str) 
 
 @route
 def save_result(state: State) -> Page:
-    new_entry = build_constellation(state.birth_month, state.birth_day)
-    new_entry.user_name = state.user_name
+    new_entry = build_constellation(state.birth_month, state.birth_day, state.user_name)
     state.saved_skies.append(new_entry)
     return saved_results(state)
 
